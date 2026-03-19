@@ -1,0 +1,9 @@
+# Auth credentials — never commit these
+credentials.json
+token.pickle
+*.pickle
+.env
+
+# Python
+__pycache__/
+*.pyc

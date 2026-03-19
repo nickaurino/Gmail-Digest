@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+
+    <!-- A unique name for this job — reverse-domain style is convention -->
+    <key>Label</key>
+    <string>com.nick.gmail-digest</string>
+
+    <!-- The command to run: python3 + the path to your script -->
+    <!-- ⚠️  Replace /Users/YOUR_USERNAME with your actual home folder path -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>PYTHON_PATH_PLACEHOLDER</string>
+        <string>/Users/YOUR_USERNAME/Desktop/gmail-digest/gmail_digest.py</string>
+    </array>
+
+    <!-- Run at 8:00 AM every day.
+         If your Mac was asleep at 8AM, launchd fires this the moment you wake it up. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>8</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <!-- Log normal output here so you can debug if something goes wrong -->
+    <key>StandardOutPath</key>
+    <string>/tmp/gmail-digest.log</string>
+
+    <!-- Log errors here separately -->
+    <key>StandardErrorPath</key>
+    <string>/tmp/gmail-digest-error.log</string>
+
+    <!-- Don't run immediately when loaded — only on schedule -->
+    <key>RunAtLoad</key>
+    <false/>
+
+</dict>
+</plist>
